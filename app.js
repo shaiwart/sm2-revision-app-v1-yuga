@@ -1,146 +1,114 @@
-﻿// DSA Spaced Repetition Tool - Enhanced with Sub-Categories and Edit Functionality
+// DSA Spaced Repetition Tool - Enhanced with Sub-Categories and Edit Functionality
 
 class DSASpacedRepetitionTool {
 	constructor() {
 		// Default categories from the application data
 		this.defaultCategories = [
-			"Array",
-			"Tree",
-			"Sorting",
-			"Dynamic Programming",
-			"Graph",
-			"String",
-			"Hash Table",
-			"Stack",
-			"Queue",
-			"Backtracking",
-			"Greedy",
-			"Binary Search",
-			"Linked List",
-			"Heap",
-			"Trie",
-			"Bit Manipulation",
+			"System Design Basics",
+			"Microservices Architecture",
+			"Database Design",
+			"Design Patterns",
+			"Distributed Systems",
+			"API Design",
+			"Concurrency & Multithreading",
+			"Security",
+			"Message Queues & Event Streaming",
+			"Caching",
 		];
 
 		// Default sub-categories
 		this.defaultSubCategories = {
-			Array: ["Two-Pointer", "Sliding Window", "Prefix Sum"],
-			Tree: ["Traversal", "Binary Search Tree", "Construction"],
-			Sorting: ["Divide & Conquer", "Comparison Sort", "Non-Comparison"],
-			"Dynamic Programming": [
-				"Memoization",
-				"Tabulation",
-				"Optimization",
-			],
-			Graph: ["Traversal", "Shortest Path", "Minimum Spanning Tree"],
-			String: ["Pattern Matching", "Manipulation", "Parsing"],
-			"Hash Table": ["Hashing", "Collision Resolution", "Applications"],
-			Stack: [
-				"Basic Operations",
-				"Expression Evaluation",
-				"Applications",
-			],
-			Queue: ["Basic Operations", "Priority Queue", "Applications"],
-			Backtracking: [
-				"Permutations",
-				"Combinations",
-				"Constraint Satisfaction",
-			],
-			Greedy: ["Activity Selection", "Huffman Coding", "Optimization"],
-			"Binary Search": [
-				"Search Space",
-				"Binary Search Tree",
-				"Applications",
-			],
-			"Linked List": ["Single", "Double", "Circular"],
-			Heap: ["Min Heap", "Max Heap", "Applications"],
-			Trie: ["Construction", "Search", "Applications"],
-			"Bit Manipulation": [
-				"Basic Operations",
-				"Bit Masks",
-				"Applications",
-			],
+			"System Design Basics": ["CAP Theorem", "PACELC Theorem", "Consistency Models", "Load Balancing"],
+			"Microservices Architecture": ["Service Discovery", "API Gateway", "Circuit Breaker", "Saga Pattern"],
+			"Database Design": ["Relational vs NoSQL", "Sharding & Partitioning", "Replication", "Indexes"],
+			"Design Patterns": ["Creational", "Structural", "Behavioral", "Concurrency"],
+			"Distributed Systems": ["Consensus Algorithms", "Leader Election", "Distributed Locking", "Gossip Protocol"],
+			"API Design": ["REST", "GraphQL", "gRPC", "Idempotency", "Rate Limiting"],
+			"Concurrency & Multithreading": ["Locks & Mutexes", "Thread Pools", "Deadlock Prevention", "Atomic Variables"],
+			"Security": ["OAuth 2.0 / OIDC", "JWT", "Encryption & Hashing", "CORS & CSRF"],
+			"Message Queues & Event Streaming": ["Kafka", "RabbitMQ", "Event Sourcing", "Pub/Sub"],
+			"Caching": ["Eviction Policies", "Cache Penetration/Avalanche", "Write-Through/Write-Back", "Redis/Memcached"],
 		};
 
 		// Sample topics data with sub-categories
 		this.sampleTopics = [
 			{
 				id: "1",
-				name: "Two Pointers Technique",
-				category: "Array",
-				subCategory: "Two-Pointer",
+				name: "CAP Theorem",
+				category: "System Design Basics",
+				subCategory: "CAP Theorem",
 				description:
-					"Using two pointers to solve problems efficiently, like finding pairs or detecting cycles",
+					"Understanding Consistency, Availability, and Partition Tolerance in distributed data stores.",
 				easeFactor: 2.5,
 				interval: 0,
 				repetitions: 0,
-				nextReviewDate: "2025-08-18",
-				dateAdded: "2025-08-17",
+				nextReviewDate: "2026-03-27",
+				dateAdded: "2026-03-26",
 			},
 			{
 				id: "2",
-				name: "Binary Tree Traversal",
-				category: "Tree",
-				subCategory: "Traversal",
+				name: "Circuit Breaker Pattern",
+				category: "Microservices Architecture",
+				subCategory: "Circuit Breaker",
 				description:
-					"Inorder, preorder, postorder traversal methods both recursive and iterative",
+					"Preventing cascading failures in distributed systems using states like Open, Closed, and Half-Open.",
 				easeFactor: 2.3,
 				interval: 3,
 				repetitions: 2,
-				nextReviewDate: "2025-08-15",
-				dateAdded: "2025-08-10",
+				nextReviewDate: "2026-03-29",
+				dateAdded: "2026-03-20",
 			},
 			{
 				id: "3",
-				name: "Merge Sort Algorithm",
-				category: "Sorting",
-				subCategory: "Divide & Conquer",
+				name: "Database Sharding",
+				category: "Database Design",
+				subCategory: "Sharding & Partitioning",
 				description:
-					"Divide and conquer sorting algorithm with O(n log n) time complexity",
+					"Horizontal scaling by distributing data across multiple databases (shards) and choosing a shard key.",
 				easeFactor: 2.6,
 				interval: 7,
 				repetitions: 3,
-				nextReviewDate: "2025-08-18",
-				dateAdded: "2025-08-05",
+				nextReviewDate: "2026-03-31",
+				dateAdded: "2026-03-15",
 			},
 			{
 				id: "4",
-				name: "Dynamic Programming - Fibonacci",
-				category: "Dynamic Programming",
-				subCategory: "Memoization",
+				name: "Observer Pattern",
+				category: "Design Patterns",
+				subCategory: "Behavioral",
 				description:
-					"Using memoization and tabulation to optimize recursive solutions",
+					"A one-to-many dependency between objects so that when one object changes state, all its dependents are notified.",
 				easeFactor: 2.1,
 				interval: 1,
 				repetitions: 1,
-				nextReviewDate: "2025-08-18",
-				dateAdded: "2025-08-16",
+				nextReviewDate: "2026-03-28",
+				dateAdded: "2026-03-25",
 			},
 			{
 				id: "5",
-				name: "Graph BFS/DFS",
-				category: "Graph",
-				subCategory: "Traversal",
+				name: "Paxos and Raft consensus",
+				category: "Distributed Systems",
+				subCategory: "Consensus Algorithms",
 				description:
-					"Breadth-first and depth-first search algorithms for graph traversal",
+					"Understanding how distributed nodes agree on a single data value or sequences of values.",
 				easeFactor: 2.4,
 				interval: 4,
 				repetitions: 2,
-				nextReviewDate: "2025-08-19",
-				dateAdded: "2025-08-12",
+				nextReviewDate: "2026-03-30",
+				dateAdded: "2026-03-22",
 			},
 			{
 				id: "6",
-				name: "Sliding Window Pattern",
-				category: "Array",
-				subCategory: "Sliding Window",
+				name: "Idempotency in API Design",
+				category: "API Design",
+				subCategory: "Idempotency",
 				description:
-					"Technique for finding subarrays that satisfy certain conditions efficiently",
+					"Designing API endpoints such that making multiple identical requests has the same effect as making a single request.",
 				easeFactor: 2.7,
 				interval: 12,
 				repetitions: 4,
-				nextReviewDate: "2025-08-20",
-				dateAdded: "2025-08-01",
+				nextReviewDate: "2026-04-05",
+				dateAdded: "2026-03-10",
 			},
 		];
 
@@ -310,9 +278,8 @@ class DSASpacedRepetitionTool {
 					: "Spaced Repetition";
 			const body =
 				dueCount > 0
-					? `${dueCount} topic${
-							dueCount === 1 ? "" : "s"
-					  } due right now.`
+					? `${dueCount} topic${dueCount === 1 ? "" : "s"
+					} due right now.`
 					: "No topics due right now.";
 
 			const n = new Notification(title, {
@@ -329,7 +296,7 @@ class DSASpacedRepetitionTool {
 						// Best-effort open in a new tab/window
 						window.open("index.html", "_blank");
 					}
-				} catch {}
+				} catch { }
 			};
 		} catch (e) {
 			console.warn("Failed to show notification:", e);
@@ -347,7 +314,7 @@ class DSASpacedRepetitionTool {
 	//     }
 	// }
 	async saveToCloud() {
-		const BIN_ID = "68b3d050d0ea881f406ca48b";
+		const BIN_ID = "69c0eed1aa77b81da90dd4c5";
 		const API_KEY =
 			"$2a$10$jbZRSaXjLhmKfqWAR9MSXO/m7BlxcvHIg7sW3KABR.P9EQlrps2Hm";
 		try {
@@ -379,7 +346,7 @@ class DSASpacedRepetitionTool {
 		}
 	}
 	async loadFromCloud() {
-		const BIN_ID = "68b3d050d0ea881f406ca48b";
+		const BIN_ID = "69c0eed1aa77b81da90dd4c5";
 		const API_KEY =
 			"$2a$10$jbZRSaXjLhmKfqWAR9MSXO/m7BlxcvHIg7sW3KABR.P9EQlrps2Hm";
 		try {
@@ -958,7 +925,7 @@ class DSASpacedRepetitionTool {
 				"dsaTool_notificationTimes",
 				JSON.stringify(this.notificationTimes || [])
 			);
-		} catch {}
+		} catch { }
 	}
 
 	populateSettingsForm() {
@@ -1447,8 +1414,8 @@ class DSASpacedRepetitionTool {
 			const cats = Array.isArray(t.categories)
 				? t.categories.map((c) => (c === oldName ? newName : c))
 				: t.category
-				? [t.category === oldName ? newName : t.category]
-				: [];
+					? [t.category === oldName ? newName : t.category]
+					: [];
 			return {
 				...t,
 				categories: cats,
@@ -1487,10 +1454,10 @@ class DSASpacedRepetitionTool {
 			parentCategories && parentCategories.length
 				? parentCategories
 				: Object.keys(this.subCategories).filter((k) =>
-						(this.subCategories[k] || []).some(
-							(s) => s.toLowerCase() === oldSub.toLowerCase()
-						)
-				  );
+					(this.subCategories[k] || []).some(
+						(s) => s.toLowerCase() === oldSub.toLowerCase()
+					)
+				);
 		if (!parents.length) return false;
 		// Duplicate check per parent (case-insensitive)
 		const conflict = parents.some((cat) =>
@@ -1516,8 +1483,8 @@ class DSASpacedRepetitionTool {
 			const subs = Array.isArray(t.subCategories)
 				? t.subCategories.map((s) => (s === oldSub ? newSub : s))
 				: t.subCategory
-				? [t.subCategory === oldSub ? newSub : t.subCategory]
-				: [];
+					? [t.subCategory === oldSub ? newSub : t.subCategory]
+					: [];
 			return {
 				...t,
 				subCategories: subs,
@@ -1711,8 +1678,8 @@ class DSASpacedRepetitionTool {
 				const cats = Array.isArray(t.categories)
 					? t.categories.filter((c) => c !== categoryName)
 					: t.category && t.category !== categoryName
-					? [t.category]
-					: [];
+						? [t.category]
+						: [];
 				const primary = cats[0] || "";
 				return { ...t, categories: cats, category: primary };
 			});
@@ -1731,8 +1698,8 @@ class DSASpacedRepetitionTool {
 			parentCategories && parentCategories.length
 				? parentCategories
 				: Object.keys(this.subCategories).filter((k) =>
-						(this.subCategories[k] || []).includes(subCategoryName)
-				  );
+					(this.subCategories[k] || []).includes(subCategoryName)
+				);
 		if (parents.length === 0) return;
 
 		const parentList = parents.join(", ");
@@ -1755,8 +1722,8 @@ class DSASpacedRepetitionTool {
 				const subs = Array.isArray(t.subCategories)
 					? t.subCategories.filter((s) => s !== subCategoryName)
 					: t.subCategory && t.subCategory !== subCategoryName
-					? [t.subCategory]
-					: [];
+						? [t.subCategory]
+						: [];
 				return {
 					...t,
 					subCategories: subs,
@@ -1920,8 +1887,8 @@ class DSASpacedRepetitionTool {
 				topic.categories && Array.isArray(topic.categories)
 					? topic.categories
 					: topic.category
-					? [topic.category]
-					: [];
+						? [topic.category]
+						: [];
 			editAdditionalContainer
 				.querySelectorAll('input[type="checkbox"]')
 				.forEach((cb) => {
@@ -1937,8 +1904,8 @@ class DSASpacedRepetitionTool {
 				const subs = Array.isArray(topic.subCategories)
 					? topic.subCategories
 					: topic.subCategory
-					? [topic.subCategory]
-					: [];
+						? [topic.subCategory]
+						: [];
 				editSubContainer
 					.querySelectorAll('input[type="checkbox"]')
 					.forEach((cb) => {
@@ -2125,9 +2092,8 @@ class DSASpacedRepetitionTool {
 			) {
 				categoryText += ` > ${this.selectedSubCategoryFilter}`;
 			}
-			const itemsText = `${dueTopics.length} ${
-				dueTopics.length === 1 ? "item" : "items"
-			}`;
+			const itemsText = `${dueTopics.length} ${dueTopics.length === 1 ? "item" : "items"
+				}`;
 			reviewBtn.innerHTML = `Start Review Session<br>${this.escapeHtml(
 				categoryText
 			)} (${itemsText})`;
@@ -2289,11 +2255,11 @@ class DSASpacedRepetitionTool {
 				const dueStatus = this.getDueStatus(topic);
 				const categories =
 					Array.isArray(topic.categories) &&
-					topic.categories.length > 0
+						topic.categories.length > 0
 						? topic.categories
 						: topic.category
-						? [topic.category]
-						: [];
+							? [topic.category]
+							: [];
 				const categoriesHtml = categories
 					.map(
 						(c) =>
@@ -2306,38 +2272,36 @@ class DSASpacedRepetitionTool {
                 <div class="topic-item">
                     <div class="topic-header">
                         <h4 class="topic-name">${this.escapeHtml(
-							topic.name
-						)}</h4>
+					topic.name
+				)}</h4>
                         <div class="topic-actions">
-                            <button class="btn btn--outline btn--sm" onclick="editTopic('${
-								topic.id
-							}')">Edit</button>
-                            <button class="btn btn--outline btn--sm" onclick="deleteTopic('${
-								topic.id
-							}')">Delete</button>
+                            <button class="btn btn--outline btn--sm" onclick="editTopic('${topic.id
+					}')">Edit</button>
+                            <button class="btn btn--outline btn--sm" onclick="deleteTopic('${topic.id
+					}')">Delete</button>
                         </div>
                     </div>
                     <div class="topic-category">
                         ${categoriesHtml}
                         ${(() => {
-							const subs =
-								Array.isArray(topic.subCategories) &&
+						const subs =
+							Array.isArray(topic.subCategories) &&
 								topic.subCategories.length > 0
-									? topic.subCategories
-									: topic.subCategory
+								? topic.subCategories
+								: topic.subCategory
 									? [topic.subCategory]
 									: [];
-							return subs.length
-								? subs
-										.map(
-											(s) =>
-												`<span class=\"status status--success\">${this.escapeHtml(
-													s
-												)}</span>`
-										)
-										.join(" ")
-								: '<span class="status status--success">No Sub-Category</span>';
-						})()}
+						return subs.length
+							? subs
+								.map(
+									(s) =>
+										`<span class=\"status status--success\">${this.escapeHtml(
+											s
+										)}</span>`
+								)
+								.join(" ")
+							: '<span class="status status--success">No Sub-Category</span>';
+					})()}
                     </div>
                     <p class="topic-description">${this.escapeHtml(
 						topic.description || "No description provided."
@@ -2345,13 +2309,12 @@ class DSASpacedRepetitionTool {
                     <div class="topic-meta">
                         <span>Added: ${this.formatDate(topic.dateAdded)}</span>
                         <span class="topic-stats">Reps: ${Number(
-							topic.repetitions || 0
-						)}  EF: ${Number(topic.easeFactor || 0).toFixed(
-					2
-				)}</span>
-                        <span class="topic-due-status ${dueStatus.class}">${
-					dueStatus.text
-				}</span>
+						topic.repetitions || 0
+					)}  EF: ${Number(topic.easeFactor || 0).toFixed(
+						2
+					)}</span>
+                        <span class="topic-due-status ${dueStatus.class}">${dueStatus.text
+					}</span>
                     </div>
                 </div>
             `;
@@ -2410,9 +2373,8 @@ class DSASpacedRepetitionTool {
 	checkOverduePopup(days = 7) {
 		const count = this.countOverdueAtLeast(days, this.topics);
 		if (count > 0) {
-			const message = `${count} topic${
-				count === 1 ? "" : "s"
-			} overdue by ${days}+ day${count === 1 ? "" : "s"}.`;
+			const message = `${count} topic${count === 1 ? "" : "s"
+				} overdue by ${days}+ day${count === 1 ? "" : "s"}.`;
 			this.showChoiceDialog({
 				title: "Overdue Reviews",
 				message: message,
@@ -2595,9 +2557,8 @@ class DSASpacedRepetitionTool {
 		const progressFill = document.getElementById("progress-fill");
 
 		if (progressText) {
-			progressText.textContent = `Question ${
-				this.reviewSession.currentIndex + 1
-			} of ${this.reviewSession.items.length}`;
+			progressText.textContent = `Question ${this.reviewSession.currentIndex + 1
+				} of ${this.reviewSession.items.length}`;
 		}
 		if (progressFill) {
 			progressFill.style.width = `${progress}%`;
@@ -2614,7 +2575,7 @@ class DSASpacedRepetitionTool {
 		if (categoryEl) {
 			const cats =
 				Array.isArray(currentTopic.categories) &&
-				currentTopic.categories.length > 0
+					currentTopic.categories.length > 0
 					? currentTopic.categories.join(", ")
 					: currentTopic.category || "";
 			categoryEl.textContent = cats;
@@ -2622,7 +2583,7 @@ class DSASpacedRepetitionTool {
 		if (subcategoryEl) {
 			const subs =
 				Array.isArray(currentTopic.subCategories) &&
-				currentTopic.subCategories.length > 0
+					currentTopic.subCategories.length > 0
 					? currentTopic.subCategories.join(", ")
 					: currentTopic.subCategory || "No Sub-Category";
 			subcategoryEl.textContent = subs;
@@ -2716,7 +2677,7 @@ class DSASpacedRepetitionTool {
 		newTopic.easeFactor = Math.max(
 			1.3,
 			newTopic.easeFactor +
-				(0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))
+			(0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))
 		);
 
 		const todayStr = this.getCurrentDate();
@@ -2736,11 +2697,11 @@ class DSASpacedRepetitionTool {
 		const averageDifficulty =
 			completedCount > 0
 				? (
-						this.reviewSession.completed.reduce(
-							(sum, item) => sum + item.difficulty,
-							0
-						) / completedCount
-				  ).toFixed(1)
+					this.reviewSession.completed.reduce(
+						(sum, item) => sum + item.difficulty,
+						0
+					) / completedCount
+				).toFixed(1)
 				: "-";
 
 		const topicsReviewedEl = document.getElementById("topics-reviewed");
@@ -2956,7 +2917,7 @@ class DSASpacedRepetitionTool {
 		let theme =
 			(this.preferences && this.preferences.theme) ||
 			(window.matchMedia &&
-			window.matchMedia("(prefers-color-scheme: dark)").matches
+				window.matchMedia("(prefers-color-scheme: dark)").matches
 				? "dark"
 				: "light");
 		this.applyTheme(theme);
